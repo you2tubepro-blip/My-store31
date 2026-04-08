@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الحلويات</title>
+
+<style>
+body {font-family: Arial; margin:0; background:#fff8f0;}
+header {background:#5a2d0c; color:white; padding:15px; text-align:center;}
+.slider img {width:100%; height:180px; object-fit:cover;}
+.products {display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:10px;}
+.product {background:white; padding:10px; border-radius:10px; text-align:center;}
+button {background:#8b4513; color:white; border:none; padding:8px; border-radius:5px;}
+.cart {position:fixed; bottom:0; background:white; width:100%; padding:10px;}
+</style>
+
+</head>
+<body>
+
+<header>🍫 متجر الحلويات</header>
+
+<div class="slider">
+<img src="https://via.placeholder.com/600x200?text=حلويات+لذيذة">
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+<ul id="cartList"></ul>
+<h3 id="total"></h3>
+<button onclick="sendOrder()">اطلب عبر واتساب</button>
+</div>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let cart = [];
+
+function displayProducts(){
+let container = document.getElementById("products");
+container.innerHTML="";
+products.forEach(p=>{
+container.innerHTML += `
+<div class="product">
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<p>${p.price} دج</p>
+<button onclick="addToCart('${p.name}',${p.price})">أضف</button>
+</div>`;
+});
+}
+
+function addToCart(name, price){
+cart.push({name, price});
+displayCart();
+}
+
+function displayCart(){
+let list = document.getElementById("cartList");
+let total=0;
+list.innerHTML="";
+cart.forEach(i=>{
+list.innerHTML += `<li>${i.name} - ${i.price}</li>`;
+total+=i.price;
+});
+document.getElementById("total").innerText="المجموع: "+total;
+}
+
+function sendOrder(){
+let text="طلب:%0A";
+cart.forEach(i=> text+=i.name+"%0A");
+window.open("https://wa.me/213XXXXXXXXX?text="+text);
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
